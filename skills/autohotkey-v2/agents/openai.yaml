@@ -1,0 +1,7 @@
+interface:
+  display_name: "AutoHotkey v2"
+  short_description: "Create and safely test AutoHotkey v2 scripts"
+  default_prompt: "Use $autohotkey-v2 to create or modify this .ahk file and verify it with stderr capture."
+
+policy:
+  allow_implicit_invocation: true
