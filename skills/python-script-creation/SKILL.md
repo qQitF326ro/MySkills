@@ -121,6 +121,14 @@ items = sorted_paths(p for p in args.target.iterdir() if p.is_file())
 - EXE：程序目录是 `sys.executable` 所在目录（用 `sys.frozen` 判断）。
 - 两者统一用模板 `get_app_dir()` / `get_app_name()`，不要依赖当前工作目录。
 - 随包只读资源（图标、模板文件）用 `sys._MEIPASS`；INI、日志、失败清单、产物等可写文件**绝不能**写到 `_MEIPASS`（退出即删）。
+- **运行单文件 EXE 前先切到程序目录**：需要运行 / 验证编译为单文件（`--onefile`）的 Python 脚本时，必须先用 `cd /d %~dp0` 切到 EXE 所在目录，再运行 EXE 文件；不要从其他工作目录直接启动。批处理写法：
+
+  ```bat
+  cd /d %~dp0
+  应用名.exe 参数...
+  ```
+
+  `%~dp0` 是批处理文件所在目录（与 EXE 同目录时即 EXE 所在目录），`/d` 允许跨盘符切换；Git Bash 等环境用等价写法 `cd "$(dirname "$0")" && ./应用名.exe`。受限沙箱下不先 `cd` 会因单文件 EXE 解压临时目录的权限问题导致启动失败；INI、日志、随包资源也以 EXE 所在目录为基准，先 `cd` 可避免路径歧义。
 
 ## 错误处理
 

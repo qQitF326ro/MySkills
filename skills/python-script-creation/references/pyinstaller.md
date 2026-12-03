@@ -111,6 +111,8 @@ conda run -n build_win7 pyinstaller build.spec --clean --noconfirm
 
 ## 打包自检清单
 
+运行 / 验证单文件 EXE 前，先按 SKILL.md「运行目录」的要求 `cd /d %~dp0` 切到 EXE 所在目录，再运行 EXE；受限沙箱下从其他工作目录直接启动会因解压临时目录的权限问题导致启动失败。
+
 `.py` 与 `.exe` 行为必须一致，逐项验证：
 
 ```text
